@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- The name lives in content.js. These head lines are fallbacks for tools that skip JavaScript;
+     the page rebuilds them (plus canonical link and link previews from siteUrl) on load. -->
+<title>Shawarma and Grill | Temecula, CA</title>
+<meta name="description" content="Shawarma and Grill in Temecula, CA. Call to order.">
+<!-- PREVIEW ONLY: keeps search engines from listing the draft. Removed at launch (see README). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E1814">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Shawarma and Grill | Temecula, CA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<div class="edit-error" id="edit-error" role="alert" hidden></div>
+<div class="notice" id="notice" role="status" hidden></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" data-bind="name"></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#menu">Menu</a>
+      <a href="#story" data-story-link>Our Story</a>
+      <a href="#visit">Hours &amp; Location</a>
+    </nav>
+    <div class="top-call">
+      <a class="top-phone" data-call><span data-bind="phone"></span></a>
+      <a class="btn btn-call small" data-call>Call to order</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: what this is (food, Temecula), why it's good, what to do (Call to order) -->
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="status" id="status" hidden></p>
+        <h1 id="hero-name" data-bind="name"></h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <p class="tagline" data-bind="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn btn-call btn-lg" data-call>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+            <span>Call to order <span class="num" data-bind="phone"></span></span>
+          </a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+        <noscript><p class="tagline">This page needs JavaScript turned on to show the menu and hours.</p></noscript>
+      </div>
+      <div class="hero-media" id="hero-media"></div>
+    </div>
+  </section>
+
+  <!-- QUICK ANSWERS: hours today, address + directions, services, payment -->
+  <section class="quick" aria-label="Quick info">
+    <div class="wrap quick-grid">
+      <div class="q">
+        <h2 class="q-label">Hours today</h2>
+        <p class="q-big" id="today-hours"></p>
+        <a class="q-link" href="#hours">All hours</a>
+      </div>
+      <div class="q">
+        <h2 class="q-label">Find us</h2>
+        <address class="q-addr" id="quick-addr"></address>
+        <div class="dir" id="quick-dir"></div>
+      </div>
+      <div class="q">
+        <h2 class="q-label">Services</h2>
+        <p id="services"></p>
+        <h2 class="q-label">Payment</h2>
+        <p id="payments"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY: the family, in their own words. Leave story empty in content.js and this section
+       and its menu links disappear. -->
+  <section id="story" class="story" aria-labelledby="story-h">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <h2 id="story-h">Our Story</h2>
+        <div id="story-body"></div>
+        <figure class="story-quote" id="story-quote" hidden>
+          <blockquote><p id="story-quote-text"></p></blockquote>
+          <figcaption id="story-quote-by"></figcaption>
+        </figure>
+      </div>
+      <div class="story-photos" id="story-photos"></div>
+    </div>
+  </section>
+
+  <!-- MENU: categories open and close -->
+  <section id="menu" class="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <h2 id="menu-h">Menu <span class="dot" aria-hidden="true">·</span> <span class="menu-h-call">Call to order</span></h2>
+          <p class="lead">All orders are by phone: <a data-call><span data-bind="phone"></span></a></p>
+        </div>
+        <a class="btn btn-call" data-call>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span>Call to order</span>
+        </a>
+      </div>
+      <div class="menu-tools">
+        <nav class="cats" id="cats" aria-label="Menu categories"></nav>
+        <button type="button" class="toggle-all" id="toggle-all" aria-controls="menu-body">Open all</button>
+      </div>
+      <div id="menu-body" class="menu-body"></div>
+      <p class="fine" data-bind="menuNote"></p>
+    </div>
+  </section>
+
+  <!-- REVIEWS: real sentences from the restaurant's own Yelp/Google reviews, only with the owner's OK.
+       Leave reviews empty in content.js and this section disappears. -->
+  <section id="reviews" class="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <h2 id="reviews-h">What customers say</h2>
+      <div class="review-grid" id="review-grid"></div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="gallery" class="gallery" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2 id="gallery-h">Photos</h2>
+        <div class="track-nav">
+          <span class="counter" id="counter" aria-hidden="true"></span>
+          <button type="button" class="arrow" data-dir="-1" aria-label="Previous photo">&larr;</button>
+          <button type="button" class="arrow" data-dir="1" aria-label="Next photo">&rarr;</button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" role="region" aria-label="Photo slideshow. Swipe or use the arrow buttons."></div>
+    </div>
+  </section>
+
+  <!-- SHORT CLIPS (optional) -->
+  <section id="clips" class="clips" aria-labelledby="clips-h">
+    <div class="wrap">
+      <h2 id="clips-h">Video</h2>
+      <div class="clip-grid" id="clip-grid"></div>
+    </div>
+  </section>
+
+  <!-- THE KEY LINE, in its own band -->
+  <section class="order-band" aria-label="Order by phone">
+    <div class="wrap order-band-inner">
+      <p class="order-line">All orders are by phone: <a data-call class="order-num"><span data-bind="phone"></span></a></p>
+      <a class="btn btn-light" data-call>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        <span>Call to order</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOURS AND LOCATION -->
+  <section id="visit" class="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Hours &amp; Location</h2>
+      <div class="two">
+        <div id="hours">
+          <h3>Hours</h3>
+          <table class="hours-table" id="hours-table"><caption class="sr">Opening hours</caption></table>
+          <p class="fine" data-bind="hoursNote"></p>
+        </div>
+        <div>
+          <h3>Location</h3>
+          <address id="addr" class="addr"></address>
+          <div class="dir" id="visit-dir"></div>
+          <div class="map" id="map"></div>
+          <div class="listings" id="listings">
+            <h3>Find us on</h3>
+            <div class="listing-links" id="listing-links"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-name" data-bind="name"></p>
+      <p id="foot-addr"></p>
+      <p><a class="foot-phone" data-call><span data-bind="phone"></span></a></p>
+    </div>
+    <div>
+      <p id="foot-services"></p>
+      <p id="foot-payments"></p>
+      <p id="social"></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#menu">Menu</a>
+      <a href="#story" data-story-link>Our Story</a>
+      <a href="#visit">Hours &amp; Location</a>
+    </nav>
+  </div>
+  <p class="wrap copy">&copy; <span id="year"></span> <span data-bind="name"></span></p>
+</footer>
+
+<!-- Fixed call bar on phones -->
+<div class="call-bar"><a class="btn btn-call" data-call>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+  <span>Call to order <span class="num" data-bind="phone"></span></span>
+</a></div>
+
+<!-- Photo viewer (tap a photo to enlarge) -->
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close photo">&times;</button>
+  <img id="lb-img" alt="">
+  <p class="lb-cap" id="lb-cap"></p>
+</dialog>
+
+<script>
+  /* Catches a typo in content.js (missing quote or comma) so the page can explain it. */
+  window.addEventListener("error", function (e) {
+    if (e.filename && e.filename.indexOf("content.js") !== -1) {
+      window.__contentError = { line: e.lineno, message: e.message };
+    }
+  });
+</script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
