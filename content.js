@@ -1,8 +1,8 @@
 /*
   ======================================================================
   THIS IS THE ONLY FILE YOU NEED TO EDIT.
-  Menu, prices, photos, hours, holiday notice, phone, story and links
-  all live here.
+  Menu, prices, photos, hours, daily specials, holiday notice, phone,
+  catering and links all live here.
   ======================================================================
 
   THREE RULES THAT KEEP THE PAGE WORKING
@@ -22,62 +22,107 @@ window.RESTAURANT = {
   // true = preview mode (empty spots show sample boxes). false = live site.
   draft: true,
 
-  name: "Shawarma and Grill",
-  // ONE line, in your own words, that says why your food is good. Be specific:
-  // name a dish, a recipe, how it's cooked. Shown big at the top of the page.
-  tagline: "[Why your food is good, in your words: a dish, a recipe, how it's cooked]",
+  // The restaurant name. Change it here and it changes everywhere on the site.
+  name: "Shawarma Grill",
 
-  // Type of food. The top of the page shows it as "<type of food> in Temecula, CA".
-  // Example: "Middle Eastern food",   Also given to Google.
-  cuisine: "[Type of food]",
+  // A short, friendly line used at the top, in the order band and in the footer.
+  // Leave "" for none.
+  slogan: "Come in hungry. Leave feeling like family.",
+
+  // ONE line that says why the food is good. Shown at the top of the page.
+  tagline: "Chicken and beef shawarma sliced thin off the vertical spit, kabobs grilled on skewers, hummus and pita on the side.",
+
+  // What you serve. The top of the page shows it as "<this> in Temecula, CA". Also given to Google.
+  cuisine: "Shawarma, kabobs and wraps",
 
   // Phone customers call to order. Write it EXACTLY as it appears on Yelp, Google and Apple.
-  // The page shows it the same way everywhere.
-  phone: "[Phone number]",
+  // Every "Call to order" button on the site uses this one number.
+  phone: "(951) 302-0095",
 
   address: {
-    street: "[Street address]",
+    street: "32483 Temecula Pkwy, Ste E117",
     city: "Temecula",
     state: "CA",
-    zip: "[ZIP]",
+    zip: "92592",
   },
 
   // NOTICE BAR at the very top of the page, for holidays or closures.
   // Example: notice: "Closed Thursday, Nov 26 for Thanksgiving. Back Friday at 11 AM.",
   // To remove it, leave the quotes empty:  notice: "",
-  notice: "Preview draft: sample content. Real menu, photos and hours coming soon.",
+  notice: "Preview draft: the menu is still being checked with the owner.",
 
-  // BIG PHOTO at the top of the page. Your best food photo, wide (landscape) if you have one.
-  heroPhoto: { src: "[images/hero.webp]", alt: "[Describe the photo]" },
+  // The logo picture behind the name at the top of the page: "light", "dark", or "" for none.
+  heroBackground: "light",
+
+  // BIG PHOTO at the top of the page (optional). Your best food photo, wide (landscape).
+  // Leave src "" to show only the logo background.
+  heroPhoto: { src: "", alt: "" },
 
   // HOURS. 24-hour clock: 11:00 = 11 AM, 13:00 = 1 PM, 21:00 = 9 PM.
   // For a day off write:  { day: "Sunday", closed: true },
   hours: [
-    { day: "Monday",    open: "[11:00]", close: "[21:00]" },
-    { day: "Tuesday",   open: "[11:00]", close: "[21:00]" },
-    { day: "Wednesday", open: "[11:00]", close: "[21:00]" },
-    { day: "Thursday",  open: "[11:00]", close: "[21:00]" },
-    { day: "Friday",    open: "[11:00]", close: "[21:00]" },
-    { day: "Saturday",  open: "[11:00]", close: "[21:00]" },
-    { day: "Sunday",    open: "[11:00]", close: "[21:00]" },
+    { day: "Monday",    open: "11:00", close: "20:30" },
+    { day: "Tuesday",   open: "11:00", close: "20:30" },
+    { day: "Wednesday", open: "11:00", close: "20:30" },
+    { day: "Thursday",  open: "11:00", close: "20:30" },
+    { day: "Friday",    open: "11:00", close: "20:30" },
+    { day: "Saturday",  open: "11:00", close: "20:30" },
+    { day: "Sunday",    open: "11:00", close: "20:30" },
   ],
   // A short line under the hours (optional). Leave "" for none.
   hoursNote: "",
 
   // What customers can do. Examples: "Takeout", "Dine-in", "Catering".
-  services: ["[Takeout]", "[Dine-in]", "[Catering]"],
+  services: ["[Takeout]", "[Dine-in]", "Catering"],
 
   // Payment methods accepted in person (listed only; the site takes no payments).
   payments: ["[Cash]", "[Card]"],
 
+  // ======================  TODAY'S SPECIAL  ======================
+  // One line per day. The site shows only TODAY's special (Temecula time)
+  // and switches by itself at midnight.
+  //
+  //   title:  the special's name, e.g. "Wrap Mania Monday". Leave "" for none.
+  //   text:   what the deal is, exactly as you honor it. Leave "" for no special that day.
+  //   from / until: optional hours, 24-hour clock. Example for 12 PM to 4 PM:
+  //                 from: "12:00", until: "16:00",
+  //                 Leave both "" if the special runs all day.
+  //
+  // A day with an empty text shows nothing (or the fallback line below, if you write one).
+  specials: [
+    { day: "Monday",    title: "", text: "", from: "", until: "" },
+    { day: "Tuesday",   title: "", text: "", from: "", until: "" },
+    { day: "Wednesday", title: "", text: "", from: "", until: "" },
+    { day: "Thursday",  title: "", text: "", from: "", until: "" },
+    { day: "Friday",    title: "", text: "", from: "12:00", until: "16:00" },
+    { day: "Saturday",  title: "", text: "", from: "", until: "" },
+    { day: "Sunday",    title: "", text: "", from: "", until: "" },
+  ],
+  // Shown on days with no special (optional). Leave "" to hide the section on those days.
+  specialFallback: "",
+
   // ======================  MENU  ======================
+  // A friendly line under the "Menu" heading. Leave "" for none.
+  // Remove "[To confirm with the owner]" once he says custom orders are OK.
+  menuIntro: "Want chicken on your Greek salad? Shawarma, gyro and chicken on your fries? Just ask when you call. We'll make it your way. [To confirm with the owner]",
+
+  // Slow, faded photos behind the top of the menu (the heading and the buttons).
+  // Each line: the photo, a smaller copy for phones, and which part to keep in view.
+  // Delete all the lines (leave the [ ]) to turn the slideshow off.
+  menuSlides: [
+    { src: "images/slides/spits2.webp", small: "images/slides/spits2-small.webp", focus: "center 45%" },
+    { src: "images/slides/spits.webp", small: "images/slides/spits-small.webp", focus: "center 40%" },
+    { src: "images/slides/meat-cutting.webp", small: "images/slides/meat-cutting-small.webp", focus: "center 50%" },
+  ],
+
   // Each { ... } block is one dish. To add a dish, copy a whole block from
   // { to }, paste it right below, then change the words.
   //
   //   name:        the dish name
   //   price:       numbers only, no $ sign (the page adds it). Example: "12.50"
-  //                Words also work: "Market price"
+  //                Two sizes: "S 8.99 / L 12.99"
   //   description: optional, one short line. Leave "" for none.
+  //   badge:       optional label, e.g. "Best seller". Leave it out for none.
   //   photo:       optional. Upload the photo to images/menu first, then write
   //                its name here, e.g. "images/menu/chicken-plate.webp"
   //                Leave "" for no photo: the dish still looks neat.
@@ -85,99 +130,119 @@ window.RESTAURANT = {
   // The first section opens by itself. Customers tap the others to open them.
   menu: [
     {
-      category: "[Category, e.g. Plates]",
-      note: "[Optional line, e.g. served with rice and salad]",
+      category: "Entrees",
+      note: "Every plate comes with rice, salad, hummus and pita bread.",
       items: [
-        {
-          name: "[Item name]",
-          price: "[0.00]",
-          description: "[Short description, one line]",
-          photo: "[images/menu/item-1.webp]",
-        },
-        {
-          name: "[Item name]",
-          price: "[0.00]",
-          description: "[Short description, one line]",
-          photo: "[images/menu/item-2.webp]",
-        },
-        {
-          name: "[Item name]",
-          price: "[0.00]",
-          description: "",
-          photo: "",
-        },
+        { name: "Chicken Shawarma Plate", price: "21.99", description: "Boneless chicken, sliced thin off the vertical spit. With garlic paste.", photo: "images/menu/chicken-shawarma-plate.webp" },
+        { name: "Beef Shawarma Plate", price: "23.99", description: "Beef sliced thin off the vertical spit. With tahini paste.", photo: "images/menu/beef-shawarma-plate.webp" },
+        { name: "Gyro Plate", price: "22.99", description: "Ground meat cooked on the vertical spit. With tahini paste.", photo: "images/menu/gyro-plate.webp" },
+        { name: "Combo Plate", price: "24.99", description: "Can't pick? Choose two: chicken, beef or gyro. With garlic paste.", photo: "images/menu/combo-plate.webp" },
+        { name: "Chicken Kabob Plate", price: "24.99", badge: "Best seller", description: "Boneless chicken breast grilled on skewers. With garlic paste.", photo: "images/menu/chicken-kabob-plate.webp" },
+        { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp" },
+        { name: "3 King Kabob Plate", price: "28.99", description: "Three pieces: boneless chicken, beef or [gyro? to confirm]. With garlic paste.", photo: "images/menu/3-king-kabob-plate.webp" },
+        { name: "Kabob Combo Plate", price: "23.99", description: "Three pieces of chicken kabob and one skewer of ground kabob. With tahini sauce.", photo: "" },
+        { name: "Kurte Kabob Plate", price: "[Beef 21.99 / Chicken 20.99]", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "" },
+        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "" },
       ],
     },
     {
-      category: "[Category, e.g. Wraps]",
-      note: "",
+      category: "Specialty Wraps",
+      note: "Make any wrap a combo for $6 more, with a side of fries, rice or hummus.",
       items: [
-        {
-          name: "[Item name]",
-          price: "[0.00]",
-          description: "[Short description, one line]",
-          photo: "[images/menu/item-3.webp]",
-        },
-        {
-          name: "[Item name]",
-          price: "[0.00]",
-          description: "[Short description, one line]",
-          photo: "",
-        },
+        { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "" },
+        { name: "Chicken Shawarma Wrap", price: "13.99", description: "Boneless chicken sliced thin off the vertical spit, with tomato, pickles and garlic sauce.", photo: "images/menu/chicken-shawarma-wrap.webp" },
+        { name: "Beef Shawarma Wrap", price: "15.99", description: "Beef sliced thin off the vertical spit, with tomatoes, onions, pickles and tahini.", photo: "" },
+        { name: "Gyro Wrap", price: "14.99", description: "Gyro meat from the vertical spit, with onions, tomatoes and tzatziki sauce.", photo: "" },
       ],
     },
     {
-      category: "[Category, e.g. Sides]",
+      category: "Appetizers",
       note: "",
       items: [
-        { name: "[Item name]", price: "[0.00]", description: "", photo: "" },
-        { name: "[Item name]", price: "[0.00]", description: "", photo: "" },
+        { name: "Hummus", price: "[6 pcs] 6.99 / [12 pcs] 12.99", description: "Chickpeas blended with tahini and lemon. Served with pita bread.", photo: "" },
+        { name: "Baba Ghanouj", price: "S 6.99 / L 12.99", description: "Baked eggplant blended with tahini, parsley, olive oil and lemon. Served with pita bread.", photo: "" },
+        { name: "Falafel", price: "[6 pcs] 7.99 / [12 pcs] 12.99", description: "Ground chickpeas with parsley and garlic. Served with tahini sauce.", photo: "" },
+        { name: "Grape Leaves", price: "[6 pcs] 8.99 / [12 pcs] 13.99", description: "Stuffed with rice, tomatoes, onions, olive oil and herbs.", photo: "" },
       ],
     },
     {
-      category: "[Category, e.g. Drinks]",
+      category: "Shawarma Fries",
       note: "",
       items: [
-        { name: "[Item name]", price: "[0.00]", description: "", photo: "" },
+        { name: "Chicken Shawarma Fries", price: "20.99", description: "[What's on them? To confirm with the owner]", photo: "" },
+        { name: "Beef Shawarma Fries", price: "22.99", description: "", photo: "" },
+        { name: "Gyro Fries", price: "21.99", description: "", photo: "" },
+      ],
+    },
+    {
+      category: "Salads",
+      note: "Add any meat for $6 more.",
+      items: [
+        { name: "Greek Salad", price: "11.99", description: "Mixed greens, tomatoes, cucumber, onions and feta cheese.", photo: "" },
+        { name: "Fattoush Salad", price: "10.99", description: "Mixed greens, tomatoes, cucumber, onions and parsley, topped with toasted pita bread.", photo: "" },
+        { name: "Tabbouleh Salad", price: "S 8.99 / L 12.99", description: "Chopped parsley, diced tomatoes, sliced onions, lemon, wheat and olive oil.", photo: "" },
+        { name: "Cucumber Salad", price: "S 8.99 / L 12.99", description: "Chopped cucumber with yogurt and garlic.", photo: "" },
+      ],
+    },
+    {
+      category: "Homemade",
+      note: "[Soup placement to confirm: here, or in its own Soups section]",
+      items: [
+        { name: "Red Lentil Soup", price: "6.99", description: "", photo: "" },
+        { name: "Spinach Pie", price: "3.99", description: "", photo: "" },
+        { name: "Oregano Bread", price: "4.99", description: "", photo: "" },
+        { name: "2 Kobeh", price: "6.99", description: "", photo: "" },
+        { name: "Golden Bread", price: "2.99", description: "", photo: "" },
+      ],
+    },
+    {
+      category: "Hummus Heaven",
+      note: "",
+      items: [
+        { name: "Hummus & Beef", price: "17.99", description: "", photo: "" },
+        { name: "Hummus & Chicken", price: "16.99", description: "", photo: "" },
+      ],
+    },
+    {
+      category: "Dessert",
+      note: "",
+      items: [
+        { name: "Baklava", price: "4.99", description: "", photo: "" },
+      ],
+    },
+    {
+      category: "Sides and Drinks",
+      note: "",
+      items: [
+        { name: "Fries", price: "5.99", description: "", photo: "" },
+        { name: "Fountain Drink", price: "3.99", description: "", photo: "" },
+        { name: "Pita Bread", price: "1.25", description: "", photo: "" },
       ],
     },
   ],
-  menuNote: "[Prices and availability may change. Call to confirm.]",
+  menuNote: "Prices can change. Please call to confirm.",
 
-  // OUR STORY: the family, in your own words. Short paragraphs (2 or 3 sentences each).
-  // Specific details work best: where the recipes come from, why you opened here.
-  // To HIDE the whole section (and its links at the top and bottom), leave it empty:  story: [],
+  // ======================  CATERING  ======================
+  // To HIDE this section, leave intro empty:  intro: "",
+  catering: {
+    title: "Catering",
+    intro: "Feeding a crowd? Let us be a part of your next event.",
+    events: ["Birthdays", "Corporate events", "Weddings", "Other events"],
+    note: "Call to talk about your date, how many people, and what you'd like to serve.",
+  },
+
+  // OUR STORY (not used right now). To show it, write short paragraphs, e.g.
+  //   story: ["First paragraph.", "Second paragraph."],
+  // Leave it empty and the section and its links stay hidden:  story: [],
   story: [],
-  // One line in your own words, shown big under the story (optional). Leave "" for none.
-  storyQuote: "[One line in your own words, for example about a recipe or a person]",
-  storyQuoteBy: "[Who said it, e.g. a first name]",
-  // One or two REAL family or restaurant photos. Upload to images/ first.
-  // caption: a few words under the photo saying who or what it is. Leave "" for none.
-  storyPhotos: [
-    { src: "[images/story-1.webp]", alt: "[Describe the photo]", caption: "[Who is in the photo]" },
-    { src: "[images/story-2.webp]", alt: "[Describe the photo]", caption: "[What it shows]" },
-  ],
-
-  // REVIEWS: ONLY real sentences from your own Yelp or Google reviews, and only if you agree.
-  // Copy ONE sentence word for word. Never change the words.
-  // highlight: the key phrase, copied EXACTLY from that sentence. It gets marked in yellow.
-  // To HIDE this section, leave it empty:  reviews: [],
-  // Example: { quote: "...", highlight: "...", name: "Maria G.", source: "Yelp" },
-  reviews: [
-    { quote: "[One sentence copied word for word from a real review]", highlight: "", name: "[First name as shown]", source: "[Yelp or Google]" },
-    { quote: "[One sentence copied word for word from a real review]", highlight: "", name: "[First name as shown]", source: "[Yelp or Google]" },
-    { quote: "[One sentence copied word for word from a real review]", highlight: "", name: "[First name as shown]", source: "[Yelp or Google]" },
-  ],
+  storyQuote: "",
+  storyQuoteBy: "",
+  storyPhotos: [],
 
   // PHOTOS. Upload to images/ first, then add a line. Your own photos only.
   // caption: the dish or moment in a few words, shown under the photo. Leave "" for none.
-  // Example: { src: "images/mixed-plate.webp", alt: "Mixed grill plate with rice", caption: "Mixed grill plate" },
+  // Example: { src: "images/kabob-plate.webp", alt: "Chicken kabob plate with rice and hummus", caption: "Chicken Kabob Plate" },
   photos: [
-    { src: "[images/gallery-1.webp]", alt: "[Describe the photo]", caption: "[Dish name]" },
-    { src: "[images/gallery-2.webp]", alt: "[Describe the photo]", caption: "[Dish name]" },
-    { src: "[images/gallery-3.webp]", alt: "[Describe the photo]", caption: "[Dish name]" },
-    { src: "[images/gallery-4.webp]", alt: "[Describe the photo]", caption: "[Dish name]" },
-    { src: "[images/gallery-5.webp]", alt: "[Describe the photo]", caption: "[Dish name]" },
   ],
 
   // CLIPS (15 seconds or less, they play silently): upload into the "video" folder first.
@@ -187,10 +252,11 @@ window.RESTAURANT = {
   ],
 
   // LISTING LINKS (the restaurant's own pages on Yelp, Google and Apple Maps).
-  // Leave "" until each listing is claimed and confirmed. Reviews link to these.
+  // The reviews section links to Yelp and Google. Paste each link once the listing is confirmed.
+  // Leave "" to hide a link.
   links: {
-    yelp: "",
-    google: "",
+    yelp: "[Yelp page link]",
+    google: "[Google reviews link]",
     apple: "",
   },
 
@@ -204,6 +270,6 @@ window.RESTAURANT = {
   // This one line turns on the canonical link, link previews and Google's "url".
   siteUrl: "",
 
-  // The restaurant's time zone, used for "Open now / Closed now". Rarely changes.
+  // The restaurant's time zone, used for "Open now" and today's special. Rarely changes.
   timezone: "America/Los_Angeles",
 };

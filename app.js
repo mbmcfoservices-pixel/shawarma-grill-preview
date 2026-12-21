@@ -21,7 +21,7 @@ function checkContent(R) {
   const isText = v => typeof v === "string";
   const ph = v => isText(v) && /\[[^\]]*\]/.test(v);
   const time = v => ph(v) || (isText(v) && /^\d{1,2}:\d{2}$/.test(v));
-  if (!isText(R.name)) issues.push('The restaurant name is missing. It should look like:  name: "Shawarma and Grill",');
+  if (!isText(R.name)) issues.push('The restaurant name is missing. It should look like:  name: "Shawarma Grill",');
   if (!isText(R.phone)) issues.push('The phone number is missing. It should look like:  phone: "(951) 555-0123",');
   if (!R.address || typeof R.address !== "object") issues.push("The address block is missing its { } brackets.");
   if (!Array.isArray(R.hours)) issues.push("The hours list is missing its [ ] brackets.");
@@ -44,13 +44,17 @@ function checkContent(R) {
   });
   if (isText(R.siteUrl) && R.siteUrl.trim() && !ph(R.siteUrl) && !SITE_URL.test(R.siteUrl.trim()))
     issues.push('The web address (siteUrl) should look like:  siteUrl: "https://www.example.com/",');
-  if (R.reviews != null && !Array.isArray(R.reviews)) issues.push("The reviews list is missing its [ ] brackets.");
-  else (R.reviews || []).forEach((r, i) => {
-    if (!r || !isText(r.quote)) { issues.push(`Review ${i + 1} is missing its quote.`); return; }
-    if (isText(r.highlight) && r.highlight.trim() && !ph(r.highlight) && r.quote.indexOf(r.highlight.trim()) === -1)
-      issues.push(`Review ${i + 1}: the highlight must be copied exactly from the quote (same words, same spelling).`);
+  if (R.specials != null && !Array.isArray(R.specials)) issues.push("The specials list is missing its [ ] brackets.");
+  else (R.specials || []).forEach((d, i) => {
+    if (!d || !isText(d.day)) { issues.push(`Special line ${i + 1} is missing its day name.`); return; }
+    ["from", "until"].forEach(k => {
+      if (isText(d[k]) && d[k].trim() && !time(d[k].trim()))
+        issues.push(`${d.day} special: times should look like "12:00" and "16:00" (24-hour clock), or "" for all day.`);
+    });
   });
-  ["photos", "clips", "storyPhotos"].forEach(k => {
+  if (R.catering != null && (typeof R.catering !== "object" || (R.catering.events != null && !Array.isArray(R.catering.events))))
+    issues.push('The catering block should look like:  catering: { title: "...", intro: "...", events: ["Birthdays", "Weddings"], note: "..." },');
+  ["photos", "clips", "storyPhotos", "menuSlides"].forEach(k => {
     if (R[k] != null && !Array.isArray(R[k])) { issues.push(`The ${k} list is missing its [ ] brackets.`); return; }
     (R[k] || []).forEach((p, i) => { if (!p || !isText(p.src)) issues.push(`${k} line ${i + 1} is missing its file name (src).`); });
   });
@@ -111,7 +115,9 @@ function render(R) {
   const addrLine = a => `${a.street}, ${a.city}, ${a.state} ${a.zip}`;
   const addressReady = !hasPH(R.address) && real(R.name);
   const phoneReady = real(R.phone);
-  const telHref = phoneReady ? "tel:" + R.phone.replace(/[^\d+]/g, "") : null;
+  // "(951) 302-0095" is shown as written; the link dials +19513020095.
+  const digits = phoneReady ? R.phone.replace(/[^\d+]/g, "") : "";
+  const telHref = phoneReady ? "tel:" + (/^\d{10}$/.test(digits) ? "+1" + digits : /^1\d{10}$/.test(digits) ? "+" + digits : digits) : null;
   const city = `${R.address.city || ""}, ${R.address.state || ""}`.replace(/^, |, $/g, "");
 
   /* ---------- Text bindings (phone is shown exactly as written, everywhere) ---------- */
@@ -125,7 +131,9 @@ function render(R) {
 
   /* ---------- Title and description for search ---------- */
   const name = real(R.name) ? R.name : "Restaurant";
-  document.title = `${name} | ${city}` + (R.draft ? " (preview)" : "");
+  // e.g. "Shawarma Grill | Shawarma, kabobs and wraps in Temecula, CA": plain words people search for.
+  const what = real(cuisineText) ? `${cuisineText} in ${city}` : city;
+  document.title = `${name} | ${what}` + (R.draft ? " (preview)" : "");
   const desc = [`${name} in ${city}.`, real(R.tagline) ? R.tagline.replace(/\.?$/, ".") : "", phoneReady ? `Call ${R.phone} to order.` : "Call to order."].filter(Boolean).join(" ");
   $('meta[name="description"]').content = desc;
 
@@ -138,7 +146,7 @@ function render(R) {
     if (!m) { m = document.createElement("meta"); m.setAttribute("property", prop); document.head.append(m); }
     m.content = content;
   };
-  meta("og:title", `${name} | ${city}`);
+  meta("og:title", `${name} | ${what}`);
   meta("og:description", desc);
   meta("og:site_name", name);
   if (site) {
@@ -213,8 +221,11 @@ function render(R) {
   dlg.addEventListener("close", () => { lbImg.removeAttribute("src"); if (lastFocus) lastFocus.focus(); });
 
   /* ---------- Hero ---------- */
+  // The logo sits softly behind the name: heroBackground "light", "dark", or "" for none.
+  const hb = String(R.heroBackground || "").trim().toLowerCase();
+  if (hb === "light" || hb === "dark") $(".hero").classList.add("bg-" + hb);
   const hp = R.heroPhoto || {};
-  const hero = photo(hp.src, hp.alt, 1400, 1050, { eager: true, zoom: false, sample: "Photo: your best plate, in daylight" });
+  const hero = photo(hp.src, hp.alt, 1400, 1050, { eager: true, zoom: false });
   if (hero) $("#hero-media").append(hero); else { $("#hero-media").remove(); $(".hero").classList.add("no-photo"); }
 
   /* ---------- Services, payments, social ---------- */
@@ -291,16 +302,45 @@ function render(R) {
     setText(st, "[Open now / Closed now]"); st.classList.add("status"); st.hidden = false;
   }
 
+  /* ---------- Today's special (by day of week, Temecula time) ---------- */
+  const spBox = $("#special");
+  const todaySp = (Array.isArray(R.specials) ? R.specials : []).find(d => d && d.day === now.day);
+  const hhmm = v => typeof v === "string" && /^\d{1,2}:\d{2}$/.test(v.trim());
+  let spOn = false;
+  if (todaySp && real(todaySp.text)) {
+    const from = hhmm(todaySp.from) ? todaySp.from.trim() : "", until = hhmm(todaySp.until) ? todaySp.until.trim() : "";
+    const over = until && now.min >= toMin(until);
+    if (!over) {
+      // Hidden once the time window has ended for the day; it comes back next week.
+      setText($("#special-title"), real(todaySp.title) ? todaySp.title : ""); show($("#special-title"), real(todaySp.title));
+      setText($("#special-text"), todaySp.text);
+      const when = from && until ? (now.min < toMin(from) ? `Today from ${fmt(from)} to ${fmt(until)}` : `On now, until ${fmt(until)}`)
+        : until ? `Today until ${fmt(until)}` : from ? `Today from ${fmt(from)}` : "All day today";
+      setText($("#special-when"), when);
+      spOn = true;
+    }
+  } else if (real(R.specialFallback)) {
+    $("#special-title").hidden = true; setText($("#special-text"), R.specialFallback); $("#special-when").hidden = true;
+    spOn = true;
+  } else if (R.draft) {
+    // Preview only: shows where the special will appear. Nothing is shown on the live site.
+    setText($("#special-title"), "[Name of the special, e.g. a day-of-week name]");
+    setText($("#special-text"), "[Today's deal, worded exactly as the restaurant honors it. Wording to be confirmed with the owner.]");
+    setText($("#special-when"), todaySp && hhmm(todaySp.from) && hhmm(todaySp.until) ? `Today from ${fmt(todaySp.from)} to ${fmt(todaySp.until)}` : "[All day, or a time window]");
+    spOn = true;
+  }
+  show(spBox, spOn);
+
   /* ---------- Address, directions, map, listings ---------- */
   const fillAddr = node => {
     node.append(el("span", "", R.address.street), el("br"), el("span", "", `${R.address.city}, ${R.address.state} ${R.address.zip}`));
   };
   fillAddr($("#addr")); fillAddr($("#quick-addr"));
   $("#foot-addr").append(el("span", "", addrLine(R.address)));
-  const dest = encodeURIComponent(`${name}, ${addrLine(R.address)}`);
+  const dest = encodeURIComponent(addrLine(R.address));
   const dirLinks = [
     ["Google Maps", `https://www.google.com/maps/dir/?api=1&destination=${dest}`],
-    ["Apple Maps", `https://maps.apple.com/?daddr=${encodeURIComponent(addrLine(R.address))}&q=${encodeURIComponent(name)}`],
+    ["Apple Maps", `https://maps.apple.com/?daddr=${dest}`],
   ];
   ["#quick-dir", "#visit-dir"].forEach((sel, k) => {
     const box = $(sel);
@@ -331,7 +371,7 @@ function render(R) {
     map.append(el("div", "map-ph", "The map appears here once the street address is added."));
   }
 
-  const listings = [["Yelp", R.links && R.links.yelp, "Reviews on Yelp"], ["Google", R.links && R.links.google, "Reviews on Google"], ["Apple Maps", R.links && R.links.apple, "Apple Maps listing"]];
+  const listings = [["Yelp", R.links && R.links.yelp, "Yelp"], ["Google", R.links && R.links.google, "Google"], ["Apple Maps", R.links && R.links.apple, "Apple Maps"]];
   const ll = $("#listing-links");
   listings.forEach(([label, url, text]) => {
     if (!real(url) && !R.draft) return;
@@ -345,10 +385,12 @@ function render(R) {
   /* ---------- Menu (categories open and close) ---------- */
   const menu = Array.isArray(R.menu) ? R.menu : [];
   const cats = $("#cats"), body = $("#menu-body");
+  // "12.50" -> "$12.50".  "S 8.99 / L 12.99" -> "S $8.99 / L $12.99".  Words stay as written.
   const priceText = p => {
     const raw = p == null ? "" : String(p).trim();
-    if (!raw || isPH(raw)) return raw;
-    return /^\$?\d+(\.\d{1,2})?$/.test(raw) ? "$" + raw.replace(/^\$/, "") : raw;
+    if (!raw) return raw;
+    if (/^\$?\d+(\.\d{1,2})?$/.test(raw)) return "$" + raw.replace(/^\$/, "");
+    return raw.replace(/(^|[\s\[\]\/])\$?(\d+\.\d{2})(?!\d)/g, "$1$$$2");
   };
   menu.forEach((c, i) => {
     if (!c || !Array.isArray(c.items)) return;
@@ -379,7 +421,11 @@ function render(R) {
       }
       const b = el("div", "item-body");
       const head = el("div", "item-head");
-      head.append(el("h4", "item-name", it.name), el("span", "item-price", priceText(it.price)));
+      const nm = el("h4", "item-name", it.name);
+      if (it.badge && String(it.badge).trim()) { nm.append(" ", el("span", "badge", it.badge)); li.classList.add("featured"); }
+      const pr = el("span", "item-price", priceText(it.price));
+      if (/\//.test(pr.textContent)) { pr.classList.add("multi"); head.classList.add("multi"); }
+      head.append(nm, pr);
       b.append(head);
       if (it.description && String(it.description).trim()) b.append(el("p", "item-desc", it.description));
       li.append(b);
@@ -395,6 +441,40 @@ function render(R) {
     body.append(det);
   });
   show(cats, menu.length > 1);
+
+  /* ---------- Menu top slideshow: slow, faded photos behind the heading and buttons ---------- */
+  (function slides() {
+    const box = $("#menu-slides"), top = $("#menu-top");
+    const list = (Array.isArray(R.menuSlides) ? R.menuSlides : []).filter(s => s && real(s.src));
+    if (!box || !list.length) { if (box) box.hidden = true; return; }
+    top.classList.add("has-slides");
+    const phone = matchMedia("(max-width: 700px)").matches;
+    const imgs = list.map(s => {
+      const im = document.createElement("img");
+      im.alt = ""; im.decoding = "async";
+      im.style.objectPosition = typeof s.focus === "string" && s.focus.trim() ? s.focus : "center";
+      im.dataset.src = phone && real(s.small) ? s.small : s.src;
+      im.onerror = () => { im.dataset.bad = "1"; im.classList.remove("on"); };
+      box.append(im); return im;
+    });
+    const load = im => { if (im && !im.src) im.src = im.dataset.src; };
+    load(imgs[0]); imgs[0].classList.add("on");
+    // One still photo for reduced motion, or when there is only one.
+    if (calm || imgs.length < 2) return;
+    let i = 0, timer = null, seen = false;
+    const stop = () => { clearInterval(timer); timer = null; };
+    const step = () => {
+      const live = imgs.filter(im => !im.dataset.bad);
+      if (live.length < 2) return stop();
+      const cur = live[i % live.length]; i = (i + 1) % live.length;
+      const nxt = live[i]; load(live[(i + 1) % live.length]);
+      nxt.classList.add("on"); cur.classList.remove("on");
+    };
+    const start = () => { if (!timer && seen && !document.hidden) { load(imgs[1]); timer = setInterval(step, 7000); } };
+    // Only runs while the menu top is on screen and the tab is visible (saves data and battery on phones).
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? start() : stop(); }).observe(top);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  })();
 
   const allCats = () => $$("#menu-body details");
   const toggleAll = $("#toggle-all");
@@ -493,33 +573,31 @@ function render(R) {
   show($("#story"), storyOn);
   $$("[data-story-link]").forEach(a => show(a, storyOn));
 
-  /* ---------- Reviews: real sentences only, word for word, with the owner's OK ---------- */
-  // Hidden when the list is empty. On the live site, any entry still holding [placeholders] is skipped.
-  const rg = $("#review-grid");
-  (Array.isArray(R.reviews) ? R.reviews : []).forEach(r => {
-    if (!r || typeof r.quote !== "string" || !r.quote.trim()) return;
-    if (!R.draft && hasPH(r)) return;
-    const card = el("figure", "review");
-    const bq = document.createElement("blockquote");
-    const pEl = el("p");
-    const q = r.quote.trim(), hl = typeof r.highlight === "string" ? r.highlight.trim() : "";
-    const at = hl ? q.indexOf(hl) : -1;
-    if (at >= 0 && !isPH(hl)) {
-      // The words are never changed: the key phrase is only marked, exactly as written.
-      pEl.append(q.slice(0, at), el("mark", "", hl), q.slice(at + hl.length));
-    } else setText(pEl, q);
-    if (isPH(q)) pEl.classList.add("ph");
-    bq.append(pEl); card.append(bq);
-    const cap = el("figcaption");
-    const who = [r.name, r.source].filter(v => v && String(v).trim());
-    const src = String(r.source || "").toLowerCase();
-    const url = real(r.link) ? r.link : src.includes("yelp") && R.links && real(R.links.yelp) ? R.links.yelp : src.includes("google") && R.links && real(R.links.google) ? R.links.google : "";
-    if (url) { const a = el("a", "", who.join(" on ") || "Read the review"); a.href = url; a.target = "_blank"; a.rel = "noopener"; cap.append(a); }
-    else setText(cap, who.join(" on "));
-    card.append(cap);
-    rg.append(card);
+  /* ---------- Reviews: links only, to the restaurant's own Yelp and Google pages ---------- */
+  // No review text is copied onto this site. Hidden when both links are empty.
+  const rl = $("#review-links");
+  [["yelp", "See our reviews on Yelp"], ["google", "Read our Google reviews"]].forEach(([k, label]) => {
+    const url = R.links && R.links[k];
+    if (!real(url) && !(R.draft && isPH(url))) return;
+    const a = el("a", "btn btn-ghost review-link", label);
+    if (real(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", label + " (opens in a new tab)"); }
+    else { disable(a); a.append(el("span", "soon", "link added at launch")); }
+    rl.append(a);
   });
-  show($("#reviews"), rg.children.length);
+  show($("#reviews"), rl.children.length);
+
+  /* ---------- Catering ---------- */
+  const C = R.catering && typeof R.catering === "object" ? R.catering : {};
+  const catOn = real(C.intro);
+  if (catOn) {
+    setText($("#catering-h"), real(C.title) ? C.title : "Catering");
+    setText($("#catering-intro"), C.intro);
+    (Array.isArray(C.events) ? C.events : []).filter(v => v && String(v).trim()).forEach(v => $("#catering-events").append(el("li", "", v)));
+    show($("#catering-events"), $("#catering-events").children.length);
+    if (C.note && String(C.note).trim()) setText($("#catering-note"), C.note); else $("#catering-note").hidden = true;
+  }
+  show($("#catering"), catOn);
+  $$("[data-catering-link]").forEach(a => show(a, catOn));
 
   /* ---------- Clips: muted, looping, play only while on screen ---------- */
   const grid = $("#clip-grid");

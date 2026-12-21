@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- The name lives in content.js. These head lines are fallbacks for tools that skip JavaScript;
      the page rebuilds them (plus canonical link and link previews from siteUrl) on load. -->
-<title>Shawarma and Grill | Temecula, CA</title>
-<meta name="description" content="Shawarma and Grill in Temecula, CA. Call to order.">
+<title>Shawarma Grill | Shawarma, kabobs and wraps in Temecula, CA</title>
+<meta name="description" content="Shawarma Grill in Temecula, CA: chicken and beef shawarma off the vertical spit, kabob plates, wraps, falafel and hummus. Call to order.">
 <!-- PREVIEW ONLY: keeps search engines from listing the draft. Removed at launch (see README). -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1E1814">
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="Shawarma and Grill | Temecula, CA">
+<meta property="og:title" content="Shawarma Grill | Shawarma, kabobs and wraps in Temecula, CA">
+<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/logo/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,10 +28,11 @@
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top" data-bind="name"></a>
+    <a class="brand" href="#top"><img class="brand-logo" src="images/logo/logo-icon.svg" alt="" width="36" height="36"><span data-bind="name"></span></a>
     <nav class="top-nav" aria-label="Sections">
       <a href="#menu">Menu</a>
       <a href="#story" data-story-link>Our Story</a>
+      <a href="#catering" data-catering-link>Catering</a>
       <a href="#visit">Hours &amp; Location</a>
     </nav>
     <div class="top-call">
@@ -45,6 +50,7 @@
         <p class="status" id="status" hidden></p>
         <h1 id="hero-name" data-bind="name"></h1>
         <p class="hero-sub" id="hero-sub"></p>
+        <p class="slogan" data-bind="slogan"></p>
         <p class="tagline" data-bind="tagline"></p>
         <div class="hero-actions">
           <a class="btn btn-call btn-lg" data-call>
@@ -81,6 +87,25 @@
     </div>
   </section>
 
+  <!-- TODAY'S SPECIAL: picked by day of week (Temecula time) from the specials list in content.js.
+       Hidden on days with no special. -->
+  <section id="special" class="special" aria-labelledby="special-h" hidden>
+    <div class="wrap">
+      <div class="special-card">
+        <div>
+          <h2 id="special-h" class="special-label">Today's special</h2>
+          <p class="special-title" id="special-title"></p>
+          <p class="special-text" id="special-text"></p>
+          <p class="special-when" id="special-when"></p>
+        </div>
+        <a class="btn btn-call" data-call>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+          <span>Call to order</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- OUR STORY: the family, in their own words. Leave story empty in content.js and this section
        and its menu links disappear. -->
   <section id="story" class="story" aria-labelledby="story-h">
@@ -100,10 +125,14 @@
   <!-- MENU: categories open and close -->
   <section id="menu" class="menu" aria-labelledby="menu-h">
     <div class="wrap">
+      <!-- Slow, faded kitchen photos behind the heading and buttons (list: menuSlides in content.js). -->
+      <div class="menu-top" id="menu-top">
+      <div class="menu-slides" id="menu-slides" aria-hidden="true"></div>
       <div class="menu-head">
         <div>
           <h2 id="menu-h">Menu <span class="dot" aria-hidden="true">·</span> <span class="menu-h-call">Call to order</span></h2>
           <p class="lead">All orders are by phone: <a data-call><span data-bind="phone"></span></a></p>
+          <p class="lead menu-intro" data-bind="menuIntro"></p>
         </div>
         <a class="btn btn-call" data-call>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
@@ -114,18 +143,38 @@
         <nav class="cats" id="cats" aria-label="Menu categories"></nav>
         <button type="button" class="toggle-all" id="toggle-all" aria-controls="menu-body">Open all</button>
       </div>
+      </div>
       <div id="menu-body" class="menu-body"></div>
       <p class="fine" data-bind="menuNote"></p>
     </div>
   </section>
 
-  <!-- REVIEWS: real sentences from the restaurant's own Yelp/Google reviews, only with the owner's OK.
-       Leave reviews empty in content.js and this section disappears. -->
+  <!-- REVIEWS: links only, to the restaurant's own Yelp and Google pages. No review text is copied.
+       Leave both links empty in content.js and this section disappears. -->
   <section id="reviews" class="reviews" aria-labelledby="reviews-h">
-    <div class="wrap">
-      <h2 id="reviews-h">What customers say</h2>
-      <div class="review-grid" id="review-grid"></div>
-    </div>
+    <div class="wrap"><div class="reviews-inner">
+      <div>
+        <h2 id="reviews-h">What customers say</h2>
+        <p class="lead">Read real reviews from our guests, in their own words.</p>
+      </div>
+      <div class="review-links" id="review-links"></div>
+    </div></div>
+  </section>
+
+  <!-- CATERING: birthdays, corporate events, weddings. Wording lives in content.js. -->
+  <section id="catering" class="catering" aria-labelledby="catering-h">
+    <div class="wrap"><div class="catering-inner">
+      <div>
+        <h2 id="catering-h"></h2>
+        <p class="catering-intro" id="catering-intro"></p>
+        <ul class="events" id="catering-events"></ul>
+        <p class="catering-note" id="catering-note"></p>
+      </div>
+      <a class="btn btn-call btn-lg" data-call>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        <span>Call to order</span>
+      </a>
+    </div></div>
   </section>
 
   <!-- PHOTOS -->
@@ -154,7 +203,10 @@
   <!-- THE KEY LINE, in its own band -->
   <section class="order-band" aria-label="Order by phone">
     <div class="wrap order-band-inner">
-      <p class="order-line">All orders are by phone: <a data-call class="order-num"><span data-bind="phone"></span></a></p>
+      <div>
+        <p class="order-line">All orders are by phone: <a data-call class="order-num"><span data-bind="phone"></span></a></p>
+        <p class="order-slogan" data-bind="slogan"></p>
+      </div>
       <a class="btn btn-light" data-call>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
         <span>Call to order</span>
@@ -175,6 +227,7 @@
         <div>
           <h3>Location</h3>
           <address id="addr" class="addr"></address>
+          <p class="visit-phone"><a data-call><span data-bind="phone"></span></a></p>
           <div class="dir" id="visit-dir"></div>
           <div class="map" id="map"></div>
           <div class="listings" id="listings">
@@ -191,6 +244,7 @@
   <div class="wrap foot-grid">
     <div>
       <p class="foot-name" data-bind="name"></p>
+      <p class="foot-slogan" data-bind="slogan"></p>
       <p id="foot-addr"></p>
       <p><a class="foot-phone" data-call><span data-bind="phone"></span></a></p>
     </div>
@@ -202,6 +256,7 @@
     <nav aria-label="Footer">
       <a href="#menu">Menu</a>
       <a href="#story" data-story-link>Our Story</a>
+      <a href="#catering" data-catering-link>Catering</a>
       <a href="#visit">Hours &amp; Location</a>
     </nav>
   </div>
