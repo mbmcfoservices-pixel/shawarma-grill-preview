@@ -595,6 +595,14 @@ function render(R) {
     (Array.isArray(C.events) ? C.events : []).filter(v => v && String(v).trim()).forEach(v => $("#catering-events").append(el("li", "", v)));
     show($("#catering-events"), $("#catering-events").children.length);
     if (C.note && String(C.note).trim()) setText($("#catering-note"), C.note); else $("#catering-note").hidden = true;
+    // Optional photo behind the box. No photo, or a missing file: the box stays plain dark.
+    if (real(C.photo)) {
+      const box = $("#catering .catering-inner"), im = document.createElement("img");
+      im.className = "catering-photo"; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      im.onerror = () => { im.hidden = true; box.classList.remove("has-photo"); };
+      im.src = C.photo;
+      box.classList.add("has-photo"); box.prepend(im);
+    }
   }
   show($("#catering"), catOn);
   $$("[data-catering-link]").forEach(a => show(a, catOn));

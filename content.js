@@ -231,6 +231,8 @@ window.RESTAURANT = {
     intro: "Feeding a crowd? Let us be a part of your next event.",
     events: ["Birthdays", "Corporate events", "Weddings", "Other events"],
     note: "Call to talk about your date, how many people, and what you'd like to serve.",
+    // Photo behind this box (it is darkened so the words stay easy to read). Leave "" for a plain dark box.
+    photo: "images/catering.webp",
   },
 
   // OUR STORY (not used right now). To show it, write short paragraphs, e.g.

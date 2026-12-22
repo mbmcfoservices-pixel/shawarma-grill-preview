@@ -236,6 +236,10 @@ figcaption{font-size:1rem;color:var(--muted);margin-top:8px;line-height:1.4}
 .events li{border:1px solid rgba(247,235,218,.4);border-radius:999px;padding:6px 16px;font-size:1rem}
 .catering-note{margin:0;color:#E6D6C0;font-size:1rem;max-width:34em}
 .catering .ph{background:rgba(247,235,218,.16)}
+.catering-inner.has-photo{position:relative;isolation:isolate;overflow:hidden}
+.catering-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.catering-inner.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,24,20,.78)}
+@media (min-width:768px){.catering-inner.has-photo::after{background:linear-gradient(90deg,rgba(30,24,20,.80) 0%,rgba(30,24,20,.78) 55%,rgba(30,24,20,.50) 100%)}}
 
 /* ==== Photos ==== */
 .gallery{padding:0 0 56px}
