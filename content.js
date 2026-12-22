@@ -107,12 +107,14 @@ window.RESTAURANT = {
   menuIntro: "Want chicken on your Greek salad? Shawarma, gyro and chicken on your fries? Just ask when you call. We'll make it your way. [To confirm with the owner]",
 
   // Slow, faded photos behind the top of the menu (the heading and the buttons).
-  // Each line: the photo, a smaller copy for phones, and which part to keep in view.
-  // Delete all the lines (leave the [ ]) to turn the slideshow off.
+  // Upload photos to images/slideshow first. Each line is one photo:
+  //   src: the photo    small: a smaller copy for phones (optional)
+  //   focus: which part to keep in view, e.g. "center 40%" (0% = top, 100% = bottom)
+  // Delete the lines between [ and ] to turn the slideshow off.
   menuSlides: [
-    { src: "images/slides/spits2.webp", small: "images/slides/spits2-small.webp", focus: "center 45%" },
-    { src: "images/slides/spits.webp", small: "images/slides/spits-small.webp", focus: "center 40%" },
-    { src: "images/slides/meat-cutting.webp", small: "images/slides/meat-cutting-small.webp", focus: "center 50%" },
+    { src: "images/slideshow/spits-row.webp", small: "images/slideshow/spits-row-small.webp", focus: "center 45%" },
+    { src: "images/slideshow/spit-cutting.webp", small: "images/slideshow/spit-cutting-small.webp", focus: "center 35%" },
+    { src: "images/slideshow/spits-close.webp", small: "images/slideshow/spits-close-small.webp", focus: "center 45%" },
   ],
 
   // Each { ... } block is one dish. To add a dish, copy a whole block from
@@ -151,18 +153,18 @@ window.RESTAURANT = {
       items: [
         { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "" },
         { name: "Chicken Shawarma Wrap", price: "13.99", description: "Boneless chicken sliced thin off the vertical spit, with tomato, pickles and garlic sauce.", photo: "images/menu/chicken-shawarma-wrap.webp" },
-        { name: "Beef Shawarma Wrap", price: "15.99", description: "Beef sliced thin off the vertical spit, with tomatoes, onions, pickles and tahini.", photo: "" },
-        { name: "Gyro Wrap", price: "14.99", description: "Gyro meat from the vertical spit, with onions, tomatoes and tzatziki sauce.", photo: "" },
+        { name: "Beef Shawarma Wrap", price: "15.99", description: "Beef sliced thin off the vertical spit, with tomatoes, onions, pickles and tahini.", photo: "images/menu/beef-shawarma-wrap.webp" },
+        { name: "Gyro Wrap", price: "14.99", description: "Gyro meat from the vertical spit, with onions, tomatoes and tzatziki sauce.", photo: "images/menu/gyro-wrap.webp" },
       ],
     },
     {
       category: "Appetizers",
       note: "",
       items: [
-        { name: "Hummus", price: "[6 pcs] 6.99 / [12 pcs] 12.99", description: "Chickpeas blended with tahini and lemon. Served with pita bread.", photo: "" },
-        { name: "Baba Ghanouj", price: "S 6.99 / L 12.99", description: "Baked eggplant blended with tahini, parsley, olive oil and lemon. Served with pita bread.", photo: "" },
-        { name: "Falafel", price: "[6 pcs] 7.99 / [12 pcs] 12.99", description: "Ground chickpeas with parsley and garlic. Served with tahini sauce.", photo: "" },
-        { name: "Grape Leaves", price: "[6 pcs] 8.99 / [12 pcs] 13.99", description: "Stuffed with rice, tomatoes, onions, olive oil and herbs.", photo: "" },
+        { name: "Hummus", price: "[6 pcs] 6.99 / [12 pcs] 12.99", description: "Chickpeas blended with tahini and lemon. Served with pita bread.", photo: "images/menu/hummus.webp" },
+        { name: "Baba Ghanouj", price: "S 6.99 / L 12.99", description: "Baked eggplant blended with tahini, parsley, olive oil and lemon. Served with pita bread.", photo: "images/menu/baba-ghanouj.webp" },
+        { name: "Falafel", price: "[6 pcs] 7.99 / [12 pcs] 12.99", description: "Ground chickpeas with parsley and garlic. Served with tahini sauce.", photo: "images/menu/falafel.webp" },
+        { name: "Grape Leaves", price: "[6 pcs] 8.99 / [12 pcs] 13.99", description: "Stuffed with rice, tomatoes, onions, olive oil and herbs.", photo: "images/menu/grape-leaves.webp" },
       ],
     },
     {
@@ -171,16 +173,16 @@ window.RESTAURANT = {
       items: [
         { name: "Chicken Shawarma Fries", price: "20.99", description: "[What's on them? To confirm with the owner]", photo: "" },
         { name: "Beef Shawarma Fries", price: "22.99", description: "", photo: "" },
-        { name: "Gyro Fries", price: "21.99", description: "", photo: "" },
+        { name: "Gyro Fries", price: "21.99", description: "", photo: "images/menu/gyro-fries.webp" },
       ],
     },
     {
       category: "Salads",
       note: "Add any meat for $6 more.",
       items: [
-        { name: "Greek Salad", price: "11.99", description: "Mixed greens, tomatoes, cucumber, onions and feta cheese.", photo: "" },
+        { name: "Greek Salad", price: "11.99", description: "Mixed greens, tomatoes, cucumber, onions and feta cheese.", photo: "images/menu/greek-salad.webp" },
         { name: "Fattoush Salad", price: "10.99", description: "Mixed greens, tomatoes, cucumber, onions and parsley, topped with toasted pita bread.", photo: "" },
-        { name: "Tabbouleh Salad", price: "S 8.99 / L 12.99", description: "Chopped parsley, diced tomatoes, sliced onions, lemon, wheat and olive oil.", photo: "" },
+        { name: "Tabbouleh Salad", price: "S 8.99 / L 12.99", description: "Chopped parsley, diced tomatoes, sliced onions, lemon, wheat and olive oil.", photo: "images/menu/tabbouleh-salad.webp" },
         { name: "Cucumber Salad", price: "S 8.99 / L 12.99", description: "Chopped cucumber with yogurt and garlic.", photo: "" },
       ],
     },
@@ -188,7 +190,7 @@ window.RESTAURANT = {
       category: "Homemade",
       note: "[Soup placement to confirm: here, or in its own Soups section]",
       items: [
-        { name: "Red Lentil Soup", price: "6.99", description: "", photo: "" },
+        { name: "Red Lentil Soup", price: "6.99", description: "", photo: "images/menu/red-lentil-soup.webp" },
         { name: "Spinach Pie", price: "3.99", description: "", photo: "" },
         { name: "Oregano Bread", price: "4.99", description: "", photo: "" },
         { name: "2 Kobeh", price: "6.99", description: "", photo: "" },
@@ -200,23 +202,23 @@ window.RESTAURANT = {
       note: "",
       items: [
         { name: "Hummus & Beef", price: "17.99", description: "", photo: "" },
-        { name: "Hummus & Chicken", price: "16.99", description: "", photo: "" },
+        { name: "Hummus & Chicken", price: "16.99", description: "", photo: "images/menu/hummus-and-chicken.webp" },
       ],
     },
     {
       category: "Dessert",
       note: "",
       items: [
-        { name: "Baklava", price: "4.99", description: "", photo: "" },
+        { name: "Baklava", price: "4.99", description: "", photo: "images/menu/baklava.webp" },
       ],
     },
     {
       category: "Sides and Drinks",
       note: "",
       items: [
-        { name: "Fries", price: "5.99", description: "", photo: "" },
+        { name: "Fries", price: "5.99", description: "", photo: "images/menu/fries.webp" },
         { name: "Fountain Drink", price: "3.99", description: "", photo: "" },
-        { name: "Pita Bread", price: "1.25", description: "", photo: "" },
+        { name: "Pita Bread", price: "1.25", description: "", photo: "images/menu/pita-bread.webp" },
       ],
     },
   ],
@@ -247,7 +249,7 @@ window.RESTAURANT = {
 
   // CLIPS (15 seconds or less, they play silently): upload into the "video" folder first.
   // Example: { src: "video/grill.mp4", label: "Chicken on the spit" },
-  // Leave the list empty to hide this section.
+  // Leave the list empty to hide the video section. Add a line and it comes back.
   clips: [
   ],
 

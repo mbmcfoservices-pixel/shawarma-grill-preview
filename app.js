@@ -617,14 +617,7 @@ function render(R) {
     if (c.label) fig.append(el("figcaption", "", c.label));
     grid.append(fig);
   });
-  if (!clips.length && R.draft) {
-    for (let k = 0; k < 3; k++) {
-      const fig = document.createElement("figure");
-      const t = el("div", "ph-photo");
-      t.append(el("span", "ph-label", "Optional clip: 15 seconds or less, plays silently"));
-      fig.append(t); grid.append(fig);
-    }
-  }
+  // No clips: the whole section stays hidden.
   show($("#clips"), grid.children.length);
 
   /* ---------- Restaurant data for Google (schema.org), built from this file ---------- */
