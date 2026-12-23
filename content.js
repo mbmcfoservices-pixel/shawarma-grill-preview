@@ -99,7 +99,7 @@ window.RESTAURANT = {
     { day: "Sunday",    title: "", text: "", from: "", until: "" },
   ],
   // Shown on days with no special (optional). Leave "" to hide the section on those days.
-  specialFallback: "",
+  specialFallback: "No special today, but the full menu is on. Our deals run Monday, Thursday and Friday.",
 
   // ======================  MENU  ======================
   // A friendly line under the "Menu" heading. Leave "" for none.
