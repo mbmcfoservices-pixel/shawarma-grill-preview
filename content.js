@@ -141,7 +141,7 @@ window.RESTAURANT = {
         { name: "Combo Plate", price: "24.99", description: "Can't pick? Choose two: chicken, beef or gyro. With garlic paste.", photo: "images/menu/combo-plate.webp" },
         { name: "Chicken Kabob Plate", price: "24.99", badge: "Best seller", description: "Boneless chicken breast grilled on skewers. With garlic paste.", photo: "images/menu/chicken-kabob-plate.webp" },
         { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp" },
-        { name: "3 King Kabob Plate", price: "28.99", description: "Three pieces: boneless chicken, beef or [gyro? to confirm]. With garlic paste.", photo: "images/menu/3-king-kabob-plate.webp" },
+        { name: "King Kabob", price: "28.99", description: "Three pieces of chicken, three pieces of beef, and one ground beef or ground chicken. With garlic paste.", photo: "images/menu/king-kabob.webp" },
         { name: "Kabob Combo Plate", price: "23.99", description: "Three pieces of chicken kabob and one skewer of ground kabob. With tahini sauce.", photo: "" },
         { name: "Kurte Kabob Plate", price: "[Beef 21.99 / Chicken 20.99]", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "" },
         { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "" },
@@ -151,7 +151,7 @@ window.RESTAURANT = {
       category: "Specialty Wraps",
       note: "Make any wrap a combo for $6 more, with a side of fries, rice or hummus.",
       items: [
-        { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "" },
+        { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "images/menu/falafel-wrap.webp" },
         { name: "Chicken Shawarma Wrap", price: "13.99", description: "Boneless chicken sliced thin off the vertical spit, with tomato, pickles and garlic sauce.", photo: "images/menu/chicken-shawarma-wrap.webp" },
         { name: "Beef Shawarma Wrap", price: "15.99", description: "Beef sliced thin off the vertical spit, with tomatoes, onions, pickles and tahini.", photo: "images/menu/beef-shawarma-wrap.webp" },
         { name: "Gyro Wrap", price: "14.99", description: "Gyro meat from the vertical spit, with onions, tomatoes and tzatziki sauce.", photo: "images/menu/gyro-wrap.webp" },
@@ -161,19 +161,19 @@ window.RESTAURANT = {
       category: "Appetizers",
       note: "",
       items: [
-        { name: "Hummus", price: "[6 pcs] 6.99 / [12 pcs] 12.99", description: "Chickpeas blended with tahini and lemon. Served with pita bread.", photo: "images/menu/hummus.webp" },
+        { name: "Hummus", price: "S 6.99 / L 12.99", description: "Chickpeas blended with tahini and lemon. Served with pita bread.", photo: "images/menu/hummus.webp" },
         { name: "Baba Ghanouj", price: "S 6.99 / L 12.99", description: "Baked eggplant blended with tahini, parsley, olive oil and lemon. Served with pita bread.", photo: "images/menu/baba-ghanouj.webp" },
-        { name: "Falafel", price: "[6 pcs] 7.99 / [12 pcs] 12.99", description: "Ground chickpeas with parsley and garlic. Served with tahini sauce.", photo: "images/menu/falafel.webp" },
-        { name: "Grape Leaves", price: "[6 pcs] 8.99 / [12 pcs] 13.99", description: "Stuffed with rice, tomatoes, onions, olive oil and herbs.", photo: "images/menu/grape-leaves.webp" },
+        { name: "Falafel", price: "6 pcs 7.99 / 12 pcs 12.99", description: "Ground chickpeas with parsley and garlic. Served with tahini sauce.", photo: "images/menu/falafel.webp" },
+        { name: "Grape Leaves", price: "6 pcs 8.99 / 12 pcs 13.99", description: "Stuffed with rice, tomatoes, onions, olive oil and herbs.", photo: "images/menu/grape-leaves.webp" },
       ],
     },
     {
       category: "Shawarma Fries",
       note: "",
       items: [
-        { name: "Chicken Shawarma Fries", price: "20.99", description: "[What's on them? To confirm with the owner]", photo: "" },
-        { name: "Beef Shawarma Fries", price: "22.99", description: "", photo: "" },
-        { name: "Gyro Fries", price: "21.99", description: "", photo: "images/menu/gyro-fries.webp" },
+        { name: "Chicken Shawarma Fries", price: "20.99", description: "Fries topped with chicken shawarma.", photo: "images/menu/chicken-shawarma-fries.webp" },
+        { name: "Beef Shawarma Fries", price: "22.99", description: "Fries topped with beef shawarma.", photo: "" },
+        { name: "Gyro Fries", price: "21.99", description: "Fries topped with gyro meat.", photo: "images/menu/gyro-fries.webp" },
       ],
     },
     {
@@ -181,9 +181,9 @@ window.RESTAURANT = {
       note: "Add any meat for $6 more.",
       items: [
         { name: "Greek Salad", price: "11.99", description: "Mixed greens, tomatoes, cucumber, onions and feta cheese.", photo: "images/menu/greek-salad.webp" },
-        { name: "Fattoush Salad", price: "10.99", description: "Mixed greens, tomatoes, cucumber, onions and parsley, topped with toasted pita bread.", photo: "" },
+        { name: "Fattoush Salad", price: "10.99", description: "Mixed greens, tomatoes, cucumber, onions and parsley, topped with toasted pita bread.", photo: "images/menu/fattoush-salad.webp" },
         { name: "Tabbouleh Salad", price: "S 8.99 / L 12.99", description: "Chopped parsley, diced tomatoes, sliced onions, lemon, wheat and olive oil.", photo: "images/menu/tabbouleh-salad.webp" },
-        { name: "Cucumber Salad", price: "S 8.99 / L 12.99", description: "Chopped cucumber with yogurt and garlic.", photo: "" },
+        { name: "Cucumber Salad", price: "S 8.99 / L 12.99", description: "Chopped cucumber with yogurt and garlic.", photo: "images/menu/cucumber-salad.webp" },
       ],
     },
     {
@@ -191,17 +191,16 @@ window.RESTAURANT = {
       note: "[Soup placement to confirm: here, or in its own Soups section]",
       items: [
         { name: "Red Lentil Soup", price: "6.99", description: "", photo: "images/menu/red-lentil-soup.webp" },
-        { name: "Spinach Pie", price: "3.99", description: "", photo: "" },
-        { name: "Oregano Bread", price: "4.99", description: "", photo: "" },
-        { name: "2 Kobeh", price: "6.99", description: "", photo: "" },
-        { name: "Golden Bread", price: "2.99", description: "", photo: "" },
+        { name: "Spinach Pie", price: "3.99", description: "", photo: "images/menu/spinach-pie.webp" },
+        { name: "Oregano Bread", price: "4.99", description: "", photo: "images/menu/oregano-bread.webp" },
+        { name: "Kobeh", price: "2 pieces 6.99", description: "Bulgur stuffed with seasoned ground beef.", photo: "images/menu/kobeh.webp" },
       ],
     },
     {
       category: "Hummus Heaven",
       note: "",
       items: [
-        { name: "Hummus & Beef", price: "17.99", description: "", photo: "" },
+        { name: "Hummus & Beef", price: "17.99", description: "", photo: "images/menu/hummus-and-beef.webp" },
         { name: "Hummus & Chicken", price: "16.99", description: "", photo: "images/menu/hummus-and-chicken.webp" },
       ],
     },
