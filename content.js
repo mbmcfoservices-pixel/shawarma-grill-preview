@@ -73,10 +73,10 @@ window.RESTAURANT = {
   hoursNote: "",
 
   // What customers can do. Examples: "Takeout", "Dine-in", "Catering".
-  services: ["[Takeout]", "[Dine-in]", "Catering"],
+  services: ["Takeout", "Dine-in", "Catering"],
 
   // Payment methods accepted in person (listed only; the site takes no payments).
-  payments: ["[Cash]", "[Card]"],
+  payments: ["Cash", "Card"],
 
   // ======================  TODAY'S SPECIAL  ======================
   // One line per day. The site shows only TODAY's special (Temecula time)
@@ -90,11 +90,11 @@ window.RESTAURANT = {
   //
   // A day with an empty text shows nothing (or the fallback line below, if you write one).
   specials: [
-    { day: "Monday",    title: "", text: "", from: "", until: "" },
+    { day: "Monday",    title: "Mighty Wrap Monday", text: "Buy 2 wraps, get $5 off.", from: "", until: "" },
     { day: "Tuesday",   title: "", text: "", from: "", until: "" },
     { day: "Wednesday", title: "", text: "", from: "", until: "" },
-    { day: "Thursday",  title: "", text: "", from: "", until: "" },
-    { day: "Friday",    title: "", text: "", from: "12:00", until: "16:00" },
+    { day: "Thursday",  title: "Thunder Thursday", text: "$5 off any kabob.", from: "", until: "" },
+    { day: "Friday",    title: "Feast Mode Friday", text: "All kabobs $24.99.", from: "12:00", until: "16:00" },
     { day: "Saturday",  title: "", text: "", from: "", until: "" },
     { day: "Sunday",    title: "", text: "", from: "", until: "" },
   ],
@@ -188,7 +188,7 @@ window.RESTAURANT = {
     },
     {
       category: "Homemade",
-      note: "[Soup placement to confirm: here, or in its own Soups section]",
+      note: "",
       items: [
         { name: "Red Lentil Soup", price: "6.99", description: "", photo: "images/menu/red-lentil-soup.webp" },
         { name: "Spinach Pie", price: "3.99", description: "", photo: "images/menu/spinach-pie.webp" },
