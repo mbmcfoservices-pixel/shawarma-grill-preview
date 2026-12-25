@@ -262,74 +262,90 @@ function render(R) {
     return { day: parts.weekday, min: Number(parts.hour) * 60 + Number(parts.minute) };
   }
   const hoursReady = hours.length && !hasPH(hours);
-  const now = nowInTZ();
   const byDay = Object.fromEntries(hours.map(h => [h.day, h]));
   const table = $("#hours-table");
-  hours.forEach(h => {
+  const dayRows = hours.map(h => {
     const tr = document.createElement("tr");
     const th = el("th", "", h.day); th.scope = "row";
-    if (h.day === now.day) { tr.className = "today"; th.append(el("span", "today-tag", "Today")); }
     const td = el("td");
     if (h.closed) setText(td, "Closed");
     else td.append(el("span", "", fmt(h.open)), " – ", el("span", "", fmt(h.close)));
     tr.append(th, td);
     table.append(tr);
+    return { day: h.day, tr, th };
   });
 
-  const todayH = byDay[now.day];
-  const th = $("#today-hours");
-  if (!todayH) setText(th, "See all hours");
-  else if (todayH.closed) setText(th, "Closed today");
-  else { th.textContent = ""; th.append(el("span", "", fmt(todayH.open)), " – ", el("span", "", fmt(todayH.close))); }
+  function showToday(now) {
+    dayRows.forEach(r => {
+      const on = r.day === now.day, tag = r.th.querySelector(".today-tag");
+      r.tr.classList.toggle("today", on);
+      if (on && !tag) r.th.append(el("span", "today-tag", "Today"));
+      if (!on && tag) tag.remove();
+    });
 
-  const st = $("#status");
-  if (hoursReady) {
-    const yesterday = byDay[DAYS[(DAYS.indexOf(now.day) + 6) % 7]];
-    let open = false, until = null, opensAt = null;
-    if (todayH && !todayH.closed) {
-      const o = toMin(todayH.open), c = toMin(todayH.close);
-      open = c > o ? now.min >= o && now.min < c : now.min >= o;
-      until = todayH.close;
-      if (now.min < o) opensAt = todayH.open;
+    const todayH = byDay[now.day];
+    const big = $("#today-hours");
+    if (!todayH) setText(big, "See all hours");
+    else if (todayH.closed) setText(big, "Closed today");
+    else { big.textContent = ""; big.append(el("span", "", fmt(todayH.open)), " – ", el("span", "", fmt(todayH.close))); }
+
+    const st = $("#status");
+    if (hoursReady) {
+      const yesterday = byDay[DAYS[(DAYS.indexOf(now.day) + 6) % 7]];
+      let open = false, until = null, opensAt = null;
+      if (todayH && !todayH.closed) {
+        const o = toMin(todayH.open), c = toMin(todayH.close);
+        open = c > o ? now.min >= o && now.min < c : now.min >= o;
+        until = todayH.close;
+        if (now.min < o) opensAt = todayH.open;
+      }
+      if (!open && yesterday && !yesterday.closed && toMin(yesterday.close) <= toMin(yesterday.open) && now.min < toMin(yesterday.close)) {
+        open = true; until = yesterday.close;
+      }
+      st.textContent = open ? `Open now · until ${fmt(until)}` : opensAt ? `Closed now · opens at ${fmt(opensAt)}` : "Closed now";
+      st.className = "status " + (open ? "open" : "closed");
+      st.hidden = false;
+    } else if (R.draft) {
+      setText(st, "[Open now / Closed now]"); st.classList.add("status"); st.hidden = false;
     }
-    if (!open && yesterday && !yesterday.closed && toMin(yesterday.close) <= toMin(yesterday.open) && now.min < toMin(yesterday.close)) {
-      open = true; until = yesterday.close;
-    }
-    st.textContent = open ? `Open now · until ${fmt(until)}` : opensAt ? `Closed now · opens at ${fmt(opensAt)}` : "Closed now";
-    st.className = "status " + (open ? "open" : "closed");
-    st.hidden = false;
-  } else if (R.draft) {
-    setText(st, "[Open now / Closed now]"); st.classList.add("status"); st.hidden = false;
   }
 
   /* ---------- Today's special (by day of week, Temecula time) ---------- */
-  const spBox = $("#special");
-  const todaySp = (Array.isArray(R.specials) ? R.specials : []).find(d => d && d.day === now.day);
   const hhmm = v => typeof v === "string" && /^\d{1,2}:\d{2}$/.test(v.trim());
-  let spOn = false;
-  if (todaySp && real(todaySp.text)) {
-    const from = hhmm(todaySp.from) ? todaySp.from.trim() : "", until = hhmm(todaySp.until) ? todaySp.until.trim() : "";
-    const over = until && now.min >= toMin(until);
-    if (!over) {
+  function showSpecial(now) {
+    const todaySp = (Array.isArray(R.specials) ? R.specials : []).find(d => d && d.day === now.day);
+    let title = "", text = "", when = "";
+    if (todaySp && real(todaySp.text)) {
+      const from = hhmm(todaySp.from) ? todaySp.from.trim() : "", until = hhmm(todaySp.until) ? todaySp.until.trim() : "";
       // Hidden once the time window has ended for the day; it comes back next week.
-      setText($("#special-title"), real(todaySp.title) ? todaySp.title : ""); show($("#special-title"), real(todaySp.title));
-      setText($("#special-text"), todaySp.text);
-      const when = from && until ? (now.min < toMin(from) ? `Today from ${fmt(from)} to ${fmt(until)}` : `On now, until ${fmt(until)}`)
-        : until ? `Today until ${fmt(until)}` : from ? `Today from ${fmt(from)}` : "All day today";
-      setText($("#special-when"), when);
-      spOn = true;
-    }
-  } else if (real(R.specialFallback)) {
-    $("#special-title").hidden = true; setText($("#special-text"), R.specialFallback); $("#special-when").hidden = true;
-    spOn = true;
-  } else if (R.draft) {
-    // Preview only: shows where the special will appear. Nothing is shown on the live site.
-    setText($("#special-title"), "[Name of the special, e.g. a day-of-week name]");
-    setText($("#special-text"), "[Today's deal, worded exactly as the restaurant honors it. Wording to be confirmed with the owner.]");
-    setText($("#special-when"), todaySp && hhmm(todaySp.from) && hhmm(todaySp.until) ? `Today from ${fmt(todaySp.from)} to ${fmt(todaySp.until)}` : "[All day, or a time window]");
-    spOn = true;
+      if (!until || now.min < toMin(until)) {
+        title = real(todaySp.title) ? todaySp.title : "";
+        text = todaySp.text;
+        when = from && until ? (now.min < toMin(from) ? `Today from ${fmt(from)} to ${fmt(until)}` : `On now, until ${fmt(until)}`)
+          : until ? `Today until ${fmt(until)}` : from ? `Today from ${fmt(from)}` : "All day today";
+      }
+    } else if (real(R.specialFallback)) text = R.specialFallback;
+    [["#special-title", title], ["#special-text", text], ["#special-when", when]].forEach(([sel, t]) => { setText($(sel), t); show($(sel), t); });
+    show($("#special"), text); // Nothing to show today: the whole box is gone.
   }
-  show(spBox, spOn);
+
+  /* ---------- Keep the time-based parts right on a page left open ---------- */
+  // Everything uses one reading of the clock, so "Open now", today's hours and the special always agree.
+  let shownAt = "";
+  function refreshTime() {
+    const now = nowInTZ(), key = now.day + now.min;
+    if (key === shownAt) return;
+    shownAt = key;
+    showToday(now);
+    showSpecial(now);
+  }
+  // Runs just after each new minute, and again when the visitor comes back to the page.
+  (function everyMinute() {
+    refreshTime();
+    setTimeout(everyMinute, 60050 - Date.now() % 60000);
+  })();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshTime(); });
+  addEventListener("pageshow", refreshTime);
 
   /* ---------- Address, directions, map, listings ---------- */
   const fillAddr = node => {

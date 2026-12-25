@@ -73,7 +73,7 @@ window.RESTAURANT = {
   hoursNote: "",
 
   // What customers can do. Examples: "Takeout", "Dine-in", "Catering".
-  services: ["Takeout", "Dine-in", "Catering"],
+  services: ["Takeout", "Dine-in"],
 
   // Payment methods accepted in person (listed only; the site takes no payments).
   payments: ["Cash", "Card"],
@@ -99,12 +99,11 @@ window.RESTAURANT = {
     { day: "Sunday",    title: "", text: "", from: "", until: "" },
   ],
   // Shown on days with no special (optional). Leave "" to hide the section on those days.
-  specialFallback: "No special today, but the full menu is on. Our deals run Monday, Thursday and Friday.",
+  specialFallback: "",
 
   // ======================  MENU  ======================
   // A friendly line under the "Menu" heading. Leave "" for none.
-  // Remove "[To confirm with the owner]" once he says custom orders are OK.
-  menuIntro: "Want chicken on your Greek salad? Shawarma, gyro and chicken on your fries? Just ask when you call. We'll make it your way. [To confirm with the owner]",
+  menuIntro: "Want chicken on your Greek salad? Shawarma, gyro and chicken on your fries? Just ask when you call, and we'll gladly make it your way. Additional charges may apply for extras and special requests, and we're happy to give you the price before you order.",
 
   // Slow, faded photos behind the top of the menu (the heading and the buttons).
   // Upload photos to images/slideshow first. Each line is one photo:
@@ -143,8 +142,8 @@ window.RESTAURANT = {
         { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp" },
         { name: "King Kabob", price: "28.99", description: "Three pieces of chicken, three pieces of beef, and one ground beef or ground chicken. With garlic paste.", photo: "images/menu/king-kabob.webp" },
         { name: "Kabob Combo Plate", price: "23.99", description: "Three pieces of chicken kabob and one skewer of ground kabob. With tahini sauce.", photo: "" },
-        { name: "Kurte Kabob Plate", price: "[Beef 21.99 / Chicken 20.99]", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "" },
-        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "" },
+        { name: "Kufta Kabob Plate", price: "Beef 21.99 / Chicken 20.99", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "images/menu/kufta-kabob-plate.webp" },
+        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "images/menu/veggie-combo-plate.webp" },
       ],
     },
     {
@@ -171,9 +170,9 @@ window.RESTAURANT = {
       category: "Shawarma Fries",
       note: "",
       items: [
-        { name: "Chicken Shawarma Fries", price: "20.99", description: "Fries topped with chicken shawarma.", photo: "images/menu/chicken-shawarma-fries.webp" },
-        { name: "Beef Shawarma Fries", price: "22.99", description: "Fries topped with beef shawarma.", photo: "" },
-        { name: "Gyro Fries", price: "21.99", description: "Fries topped with gyro meat.", photo: "images/menu/gyro-fries.webp" },
+        { name: "Chicken Shawarma Fries", price: "20.99", description: "Fries topped with chicken shawarma, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/chicken-shawarma-fries.webp" },
+        { name: "Beef Shawarma Fries", price: "22.99", description: "Fries topped with beef shawarma, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/beef-shawarma-fries.webp" },
+        { name: "Gyro Fries", price: "21.99", description: "Fries topped with gyro meat, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/gyro-fries.webp" },
       ],
     },
     {
