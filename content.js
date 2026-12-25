@@ -257,8 +257,8 @@ window.RESTAURANT = {
   // The reviews section links to Yelp and Google. Paste each link once the listing is confirmed.
   // Leave "" to hide a link.
   links: {
-    yelp: "[Yelp page link]",
-    google: "[Google reviews link]",
+    yelp: "https://www.yelp.com/biz/shawarma-grill-temecula#reviews",
+    google: "https://search.google.com/local/reviews?placeid=ChIJp7LEIdl_24ARrB4bdB7Nmk8",
     apple: "",
   },
 
