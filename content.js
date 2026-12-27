@@ -150,7 +150,7 @@ window.RESTAURANT = {
       category: "Specialty Wraps",
       note: "Make any wrap a combo for $6 more, with a side of fries, rice or hummus.",
       items: [
-        { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "images/menu/falafel-wrap.webp" },
+        { name: "Falafel Wrap", price: "11.99", description: "Falafel (ground chickpeas with parsley) with hummus, tomato, salad, pickles and tahini sauce.", photo: "images/menu/falafel-wrap.webp?v=20261227b" },
         { name: "Chicken Shawarma Wrap", price: "13.99", description: "Boneless chicken sliced thin off the vertical spit, with tomato, pickles and garlic sauce.", photo: "images/menu/chicken-shawarma-wrap.webp?v=20261227" },
         { name: "Beef Shawarma Wrap", price: "15.99", description: "Beef sliced thin off the vertical spit, with tomatoes, onions, pickles and tahini.", photo: "images/menu/beef-shawarma-wrap.webp?v=20261227" },
         { name: "Gyro Wrap", price: "14.99", description: "Gyro meat from the vertical spit, with onions, tomatoes and tzatziki sauce.", photo: "images/menu/gyro-wrap.webp?v=20261227" },
