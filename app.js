@@ -1,6 +1,6 @@
 /* Builds the page from content.js. Nothing here needs editing for routine updates. */
 
-/* A valid web address for siteUrl, e.g. https://shawarmaandgrilltemecula.com/ */
+/* A valid web address for siteUrl, e.g. https://shawarmagrilltemecula.com/ */
 const SITE_URL = /^https:\/\/[^\s/]+\.[a-z]{2,}(\/\S*)?$/i;
 
 /* Friendly error box for the owner. Never a blank screen. */

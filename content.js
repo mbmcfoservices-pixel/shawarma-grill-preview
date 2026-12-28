@@ -269,7 +269,7 @@ window.RESTAURANT = {
   ],
 
   // The site's web address. Leave "" until the owner has REGISTERED it. Then write:
-  //   siteUrl: "https://shawarmaandgrilltemecula.com/",
+  //   siteUrl: "https://shawarmagrilltemecula.com/",
   // This one line turns on the canonical link, link previews and Google's "url".
   siteUrl: "https://shawarmagrilltemecula.com/",
 

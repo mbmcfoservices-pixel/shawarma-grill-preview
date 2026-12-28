@@ -33,9 +33,9 @@ Then open http://localhost:8080. (Opening index.html directly also works, but th
 ## Before going live (builder, once)
 1. Replace every `[placeholder]` in `content.js`. In preview, placeholders show highlighted and empty photo spots show warm sample tiles.
 2. Set `draft: false`. Fill the three `links` (Yelp, Google, Apple listing pages). Resolve every flagged menu line (anything still in [brackets]). The owner checks every name and price once.
-3. Web address: **shawarmaandgrilltemecula.com** (chosen 2026-11-28). Only after the owner confirms he has registered it:
-   - set `siteUrl: "https://shawarmaandgrilltemecula.com/",` in `content.js`. That one line turns on the canonical link, Open Graph `og:url`/`og:image` and the schema.org `url`;
-   - rename `CNAME.at-launch` to `CNAME` (or enter the domain in GitHub Settings > Pages > Custom domain, which writes the same file). Don't do this earlier: a CNAME file makes the free preview address redirect to a domain that isn't set up yet;
+3. Web address: **shawarmagrilltemecula.com** (done, live since 2026-12-28):
+   - set `siteUrl: "https://shawarmagrilltemecula.com/",` in `content.js`. That one line turns on the canonical link, Open Graph `og:url`/`og:image` and the schema.org `url`;
+   - the `CNAME` file in the GitHub repository holds this address (GitHub Settings > Pages > Custom domain writes the same file). Never delete or overwrite it;
    - DNS records and the HTTPS steps are in `../Handoff/HANDOFF_Checklist.md`, section 3.
 4. Remove the `PREVIEW ONLY` robots line from `index.html`. While you're there, check that the fallback `<title>`, description and `og:title` lines match the final name in `content.js`. Facebook, iMessage and similar link previews only read those static lines, not the ones the page builds.
 5. Check that name, address and phone match Yelp, Google and Apple exactly. Read `../Side_Notes_Yelp.md`.
