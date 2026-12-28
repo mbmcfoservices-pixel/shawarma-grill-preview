@@ -30,17 +30,16 @@ python -m http.server 8080 --directory site
 ```
 Then open http://localhost:8080. (Opening index.html directly also works, but the local server matches the live site best.)
 
-## Before going live (builder, once)
-1. Replace every `[placeholder]` in `content.js`. In preview, placeholders show highlighted and empty photo spots show warm sample tiles.
-2. Set `draft: false`. Fill the three `links` (Yelp, Google, Apple listing pages). Resolve every flagged menu line (anything still in [brackets]). The owner checks every name and price once.
-3. Web address: **shawarmagrilltemecula.com** (done, live since 2026-12-28):
-   - set `siteUrl: "https://shawarmagrilltemecula.com/",` in `content.js`. That one line turns on the canonical link, Open Graph `og:url`/`og:image` and the schema.org `url`;
-   - the `CNAME` file in the GitHub repository holds this address (GitHub Settings > Pages > Custom domain writes the same file). Never delete or overwrite it;
-   - DNS records and the HTTPS steps are in `../Handoff/HANDOFF_Checklist.md`, section 3.
-4. Remove the `PREVIEW ONLY` robots line from `index.html`. While you're there, check that the fallback `<title>`, description and `og:title` lines match the final name in `content.js`. Facebook, iMessage and similar link previews only read those static lines, not the ones the page builds.
-5. Check that name, address and phone match Yelp, Google and Apple exactly. Read `../Side_Notes_Yelp.md`.
-6. Test the Restaurant data at search.google.com/test/rich-results (paste the live URL).
-7. Colors (only if rebranding): the `:root` block at the top of `styles.css`.
+## Live site
+The site went live on 12/28/2026 at https://shawarmagrilltemecula.com. Every change saved to this repository shows on the live site in 1 to 2 minutes.
+
+For future updates:
+- **Keep the web address working:** never delete or overwrite the `CNAME` file, and leave `siteUrl` in `content.js` as it is. Keep this repository public: on GitHub's free plan, making it private takes the site offline.
+- **Leave `draft: false`** in `content.js`. `draft: true` brings back the preview notice and sample tiles.
+- **If the name or main description changes:** also update the `<title>`, description and `og:title` lines in `index.html`. Facebook, iMessage and similar link previews only read those lines, not the ones the page builds.
+- **If the name, address, phone or hours change:** update Yelp, Google and Apple too, so they all match.
+- **After a big change to the menu or hours:** test the live address at search.google.com/test/rich-results.
+- **Colors (only if rebranding):** the `:root` block at the top of `styles.css`.
 
 ## Built in
 - Phone first: big "Call to order" in the hero, phone in the header, menu and footer (written exactly as in content.js everywhere), fixed call bar on phones.
