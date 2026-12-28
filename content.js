@@ -20,7 +20,7 @@
 window.RESTAURANT = {
 
   // true = preview mode (empty spots show sample boxes). false = live site.
-  draft: true,
+  draft: false,
 
   // The restaurant name. Change it here and it changes everywhere on the site.
   name: "Shawarma Grill",
@@ -49,7 +49,7 @@ window.RESTAURANT = {
   // NOTICE BAR at the very top of the page, for holidays or closures.
   // Example: notice: "Closed Thursday, Nov 26 for Thanksgiving. Back Friday at 11 AM.",
   // To remove it, leave the quotes empty:  notice: "",
-  notice: "Preview draft: the menu is still being checked with the owner.",
+  notice: "",
 
   // The logo picture behind the name at the top of the page: "light", "dark", or "" for none.
   heroBackground: "light",
@@ -134,17 +134,17 @@ window.RESTAURANT = {
       category: "Entrees",
       note: "Every plate comes with rice, salad, hummus and pita bread.",
       items: [
-        { name: "Chicken Shawarma Plate", price: "21.99", description: "Boneless chicken, sliced thin off the vertical spit. With garlic paste.", photo: "images/menu/chicken-shawarma-plate.webp" },
-        { name: "Beef Shawarma Plate", price: "23.99", description: "Beef sliced thin off the vertical spit. With tahini paste.", photo: "images/menu/beef-shawarma-plate.webp" },
-        { name: "Gyro Plate", price: "22.99", description: "Ground meat cooked on the vertical spit. With tahini paste.", photo: "images/menu/gyro-plate.webp" },
-        { name: "Combo Plate", price: "24.99", description: "Can't pick? Choose two: chicken, beef or gyro. With garlic paste.", photo: "images/menu/combo-plate.webp" },
-        { name: "Chicken Kabob Plate", price: "24.99", badge: "Best seller", description: "Boneless chicken breast grilled on skewers. With garlic paste.", photo: "images/menu/chicken-kabob-plate.webp" },
-        { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp" },
-        { name: "Beef and Chicken Kabob Plate", price: "25.99", description: "Three pieces of chicken and three pieces of beef, grilled on skewers. With garlic paste.", photo: "images/menu/beef-and-chicken-kabob-plate.webp" },
+        { name: "Chicken Shawarma Plate", price: "21.99", description: "Boneless chicken, sliced thin off the vertical spit. With garlic paste.", photo: "images/menu/chicken-shawarma-plate.webp?v=20261228" },
+        { name: "Beef Shawarma Plate", price: "23.99", description: "Beef sliced thin off the vertical spit. With tahini paste.", photo: "images/menu/beef-shawarma-plate.webp?v=20261228" },
+        { name: "Gyro Plate", price: "22.99", description: "Ground meat cooked on the vertical spit. With tahini paste.", photo: "images/menu/gyro-plate.webp?v=20261228" },
+        { name: "Combo Plate", price: "24.99", description: "Can't pick? Choose two: chicken, beef or gyro. With garlic paste.", photo: "images/menu/combo-plate.webp?v=20261228" },
+        { name: "Chicken Kabob Plate", price: "24.99", badge: "Best seller", description: "Boneless chicken breast grilled on skewers. With garlic paste.", photo: "images/menu/chicken-kabob-plate.webp?v=20261228" },
+        { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp?v=20261228" },
+        { name: "Beef and Chicken Kabob Plate", price: "25.99", description: "Three pieces of chicken and three pieces of beef, grilled on skewers. With garlic paste.", photo: "images/menu/beef-and-chicken-kabob-plate.webp?v=20261228" },
         { name: "King Kabob", price: "28.99", description: "Three pieces of chicken, three pieces of beef, and one ground beef or ground chicken. With garlic paste.", photo: "images/menu/king-kabob.webp" },
         { name: "Kabob Combo Plate", price: "23.99", description: "Three pieces of chicken kabob and one skewer of ground kabob (kufta), beef or chicken. With tahini sauce.", photo: "images/menu/kabob-combo-plate.webp" },
-        { name: "Kufta Kabob Plate", price: "Beef 21.99 / Chicken 20.99", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "images/menu/kufta-kabob-plate.webp?v=20261227" },
-        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "images/menu/veggie-combo-plate.webp" },
+        { name: "Kufta Kabob Plate", price: "Beef 21.99 / Chicken 20.99", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "images/menu/kufta-kabob-plate.webp?v=20261228" },
+        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "images/menu/veggie-combo-plate.webp?v=20261228" },
       ],
     },
     {
@@ -172,7 +172,7 @@ window.RESTAURANT = {
       note: "",
       items: [
         { name: "Chicken Shawarma Fries", price: "20.99", description: "Fries topped with chicken shawarma, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/chicken-shawarma-fries.webp?v=20261227" },
-        { name: "Beef Shawarma Fries", price: "22.99", description: "Fries topped with beef shawarma, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/beef-shawarma-fries.webp?v=20261227" },
+        { name: "Beef Shawarma Fries", price: "22.99", description: "Fries topped with beef shawarma, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/beef-shawarma-fries.webp?v=20261228" },
         { name: "Gyro Fries", price: "21.99", description: "Fries topped with gyro meat, chopped onions, tomatoes, pickles and sauce.", photo: "images/menu/gyro-fries.webp?v=20261227" },
       ],
     },
@@ -217,7 +217,7 @@ window.RESTAURANT = {
       items: [
         { name: "Fries", price: "5.99", description: "", photo: "images/menu/fries.webp" },
         { name: "Fountain Drink", price: "3.99", description: "", photo: "" },
-        { name: "Pita Bread", price: "1.25", description: "", photo: "images/menu/pita-bread.webp" },
+        { name: "Pita Bread", price: "1.25/ea", description: "", photo: "images/menu/pita-bread.webp" },
       ],
     },
   ],
@@ -271,7 +271,7 @@ window.RESTAURANT = {
   // The site's web address. Leave "" until the owner has REGISTERED it. Then write:
   //   siteUrl: "https://shawarmaandgrilltemecula.com/",
   // This one line turns on the canonical link, link previews and Google's "url".
-  siteUrl: "",
+  siteUrl: "https://shawarmagrilltemecula.com/",
 
   // The restaurant's time zone, used for "Open now" and today's special. Rarely changes.
   timezone: "America/Los_Angeles",
