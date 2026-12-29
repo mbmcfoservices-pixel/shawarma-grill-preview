@@ -601,6 +601,14 @@ function render(R) {
     rl.append(a);
   });
   show($("#reviews"), rl.children.length);
+  // Yelp award above the buttons (yelpAward in content.js). Empty heading = hidden.
+  const award = R.yelpAward && typeof R.yelpAward === "object" ? R.yelpAward : {};
+  if (real(award.heading)) {
+    $("#award-h").textContent = award.heading;
+    $("#award-text").textContent = real(award.text) ? award.text : "";
+    show($("#award-text"), real(award.text));
+    show($("#award"), true);
+  }
 
   /* ---------- Catering ---------- */
   const C = R.catering && typeof R.catering === "object" ? R.catering : {};

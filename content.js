@@ -254,6 +254,13 @@ window.RESTAURANT = {
   clips: [
   ],
 
+  // YELP AWARD, shown right above the review buttons. New award? Add the year to the heading.
+  // To HIDE it, leave the heading empty:  heading: "",
+  yelpAward: {
+    heading: "People Love Us on Yelp: 2023, 2025 and 2026 award recipient",
+    text: "Thank you, Temecula. Your reviews made this happen.",
+  },
+
   // LISTING LINKS (the restaurant's own pages on Yelp, Google and Apple Maps).
   // The reviews section links to Yelp and Google. Paste each link once the listing is confirmed.
   // Leave "" to hide a link.
