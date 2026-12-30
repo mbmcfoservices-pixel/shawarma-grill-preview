@@ -136,7 +136,7 @@ window.RESTAURANT = {
       items: [
         { name: "Chicken Shawarma Plate", price: "21.99", description: "Boneless chicken, sliced thin off the vertical spit. With garlic paste.", photo: "images/menu/chicken-shawarma-plate.webp?v=20261228" },
         { name: "Beef Shawarma Plate", price: "23.99", description: "Beef sliced thin off the vertical spit. With tahini paste.", photo: "images/menu/beef-shawarma-plate.webp?v=20261228" },
-        { name: "Gyro Plate", price: "22.99", description: "Ground meat cooked on the vertical spit. With tahini paste.", photo: "images/menu/gyro-plate.webp?v=20261228" },
+        { name: "Gyro Plate", price: "22.99", description: "Ground meat cooked on the vertical spit. With tahini paste.", photo: "images/menu/gyro-plate.webp?v=20261229" },
         { name: "Combo Plate", price: "24.99", description: "Can't pick? Choose two: chicken, beef or gyro. With garlic paste.", photo: "images/menu/combo-plate.webp?v=20261228" },
         { name: "Chicken Kabob Plate", price: "24.99", badge: "Best seller", description: "Boneless chicken breast grilled on skewers. With garlic paste.", photo: "images/menu/chicken-kabob-plate.webp?v=20261228" },
         { name: "Beef Kabob Plate", price: "25.99", description: "Boneless beef grilled on skewers. With garlic paste.", photo: "images/menu/beef-kabob-plate.webp?v=20261228" },
@@ -144,7 +144,7 @@ window.RESTAURANT = {
         { name: "King Kabob", price: "28.99", description: "Three pieces of chicken, three pieces of beef, and one ground beef or ground chicken. With garlic paste.", photo: "images/menu/king-kabob.webp" },
         { name: "Kabob Combo Plate", price: "23.99", description: "Three pieces of chicken kabob and one skewer of ground kabob (kufta), beef or chicken. With tahini sauce.", photo: "images/menu/kabob-combo-plate.webp" },
         { name: "Kufta Kabob Plate", price: "Beef 21.99 / Chicken 20.99", description: "Ground beef or ground chicken, grilled. Or mix and match. With tahini sauce.", photo: "images/menu/kufta-kabob-plate.webp?v=20261228" },
-        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "images/menu/veggie-combo-plate.webp?v=20261228" },
+        { name: "Veggie Combo Plate", price: "20.99", description: "Three falafel, three grape leaves, hummus, tabbouleh and salad.", photo: "images/menu/veggie-combo-plate.webp?v=20261229" },
       ],
     },
     {
