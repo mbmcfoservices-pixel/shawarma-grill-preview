@@ -93,7 +93,7 @@ window.RESTAURANT = {
     { day: "Monday",    title: "Mighty Wrap Monday", text: "Buy 2 wraps, get $5 off.", from: "", until: "" },
     { day: "Tuesday",   title: "", text: "", from: "", until: "" },
     { day: "Wednesday", title: "", text: "", from: "", until: "" },
-    { day: "Thursday",  title: "Thunder Thursday", text: "$5 off any kabob.", from: "", until: "" },
+    { day: "Thursday",  title: "", text: "", from: "", until: "" },
     { day: "Friday",    title: "Feast Mode Friday", text: "All kabobs $24.99.", from: "12:00", until: "16:00" },
     { day: "Saturday",  title: "", text: "", from: "", until: "" },
     { day: "Sunday",    title: "", text: "", from: "", until: "" },
